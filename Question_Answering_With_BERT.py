@@ -1,3 +1,5 @@
+import os
+os.environ["HF_TOKEN"]=""
 from transformers import BertForQuestionAnswering,BertTokenizer
 import torch
 
@@ -12,7 +14,7 @@ primarily developed by Meta AI.
 """
 question = "Who developed PyTorch?"
 
-inputs=tokenizer.encode_plus(question,context,return_tensors="pt")
+inputs=tokenizer._encode_plus(question,context,return_tensors="pt")
 input_ids=inputs["input_ids"].tolist()[0]
 
 with torch.no_grad():
@@ -24,5 +26,5 @@ start=torch.argmax(start_scores)
 end=torch.argmax(end_scores)
 
 answer=tokenizer.convert_tokens_to_string(tokenizer.convert_ids_to_tokens(input_ids[start:end+1]))
-print("question",question)
-print("answer",answer)
+print("question:",question)
+print("answer:",answer)
